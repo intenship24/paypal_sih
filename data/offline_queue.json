@@ -1,0 +1,16 @@
+[
+    {
+        "bank": "HDFC Bank",
+        "branch": "Berhampur",
+        "account_number": "868787878788686",
+        "amount": 1000.0
+    },
+    {
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_number": "jehfuisfh4uty47",
+        "amount": 200.0,
+        "queued_at": "2025-09-27T09:47:23",
+        "txn_id": "TXN1758946643296528"
+    }
+]

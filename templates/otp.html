@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OTP Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>🔐 OTP Verification</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for message in messages %}
+            {{ message }}<br>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Display OTP for testing (remove in production) -->
+    <p style="color: blue; font-weight: bold;">💡 Test OTP: {{ otp_display }}</p>
+
+    <!-- OTP Countdown Timer -->
+    <p>⏱ Time remaining: <span id="timer">120</span> seconds</p>
+
+    <form method="POST">
+        <label>Enter OTP:</label>
+        <input type="text" name="otp" maxlength="6" placeholder="6-digit OTP" required>
+        <button type="submit">Verify OTP</button>
+    </form>
+</div>
+
+<script>
+// Start countdown (2 minutes = 120 seconds)
+let timeLeft = 120;
+let timerDisplay = document.getElementById("timer");
+
+let countdown = setInterval(function() {
+    timeLeft--;
+    if (timeLeft <= 0) {
+        clearInterval(countdown);
+        timerDisplay.innerText = "Expired!";
+        alert("⏳ OTP expired! Please restart the transaction.");
+        // Redirect back to home page
+        window.location.href = "{{ url_for('home') }}";
+    } else {
+        timerDisplay.innerText = timeLeft;
+    }
+}, 1000);
+</script>
+
+</body>
+</html>

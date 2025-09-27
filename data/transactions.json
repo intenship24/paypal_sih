@@ -1,0 +1,202 @@
+[
+    {
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_number": "868787878788686",
+        "amount": 10000.0,
+        "flagged": true
+    },
+    {
+        "bank": "PNB",
+        "branch": "Bhubaneswar",
+        "account_number": "868787878788686",
+        "amount": 10000.0,
+        "flagged": true
+    },
+    {
+        "bank": "Axis Bank",
+        "branch": "Cuttack",
+        "account_number": "ftyuftdrfgyuigf",
+        "amount": 10000.0,
+        "flagged": true
+    },
+    {
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_number": "868787878788686",
+        "amount": 8000.0,
+        "flagged": true
+    },
+    {
+        "bank": "Axis Bank",
+        "branch": "Cuttack",
+        "account_number": "vtgyg87gyug67gt",
+        "amount": 200.0,
+        "flagged": false
+    },
+    {
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_number": "vtgyg87gyug67gt",
+        "amount": 8000.0,
+        "flagged": true
+    },
+    {
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_number": "vtgyg87gyug67gt",
+        "amount": 1000.0,
+        "flagged": false
+    },
+    {
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_number": "jehfuisfh4uty47",
+        "amount": 200.0,
+        "flagged": false
+    },
+    {
+        "bank": "Axis Bank",
+        "branch": "Rourkela",
+        "account_number": "jehfuisfh4uty47",
+        "amount": 200.0,
+        "flagged": false
+    },
+    {
+        "txn_id": "TXN1758947823227619",
+        "bank": "Axis Bank",
+        "branch": "Rourkela",
+        "account_masked": "***********ty47",
+        "amount": 200.0,
+        "timestamp": "2025-09-27 10:07:03",
+        "status": "success",
+        "flagged": false
+    },
+    {
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_number": "jehfuisfh4uty47",
+        "amount": 200.0,
+        "flagged": false
+    },
+    {
+        "txn_id": "TXN1758947851865572",
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_masked": "***********ty47",
+        "amount": 200.0,
+        "timestamp": "2025-09-27 10:07:31",
+        "status": "success",
+        "flagged": false
+    },
+    {
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_number": "jehfuisfh4uty47",
+        "amount": 200.0,
+        "flagged": false
+    },
+    {
+        "txn_id": "TXN1758948255228368",
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_masked": "***********ty47",
+        "amount": 200.0,
+        "timestamp": "2025-09-27 10:14:15",
+        "status": "success",
+        "flagged": false
+    },
+    {
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_number": "jehfuisfh4uty47",
+        "amount": 200.0,
+        "flagged": false
+    },
+    {
+        "txn_id": "TXN1758948438020754",
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_masked": "***********ty47",
+        "amount": 200.0,
+        "timestamp": "2025-09-27 10:17:18",
+        "status": "success",
+        "flagged": false
+    },
+    {
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_number": "jehfuisfh4uty47",
+        "amount": 200.0,
+        "flagged": false
+    },
+    {
+        "txn_id": "TXN1758948848348668",
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_masked": "***********ty47",
+        "amount": 200.0,
+        "timestamp": "2025-09-27 10:24:08",
+        "status": "success",
+        "flagged": false,
+        "remaining_balance": 0,
+        "type": "debit"
+    },
+    {
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_number": "868787878788686",
+        "amount": 200.0,
+        "flagged": false
+    },
+    {
+        "txn_id": "TXN1758949425046110",
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_masked": "***********8686",
+        "amount": 200.0,
+        "timestamp": "2025-09-27 10:33:45",
+        "status": "success",
+        "flagged": false,
+        "remaining_balance": 0,
+        "type": "debit"
+    },
+    {
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_number": "868787878788686",
+        "amount": 200000000.0,
+        "flagged": true
+    },
+    {
+        "txn_id": "TXN1758949460747807",
+        "bank": "SBI",
+        "branch": "Bhubaneswar",
+        "account_masked": "***********8686",
+        "amount": 200000000.0,
+        "timestamp": "2025-09-27 10:34:20",
+        "status": "fraud",
+        "flagged": true,
+        "remaining_balance": 0,
+        "type": "debit"
+    },
+    {
+        "bank": "PNB",
+        "branch": "Rourkela",
+        "account_number": "868787878788686",
+        "amount": 60000.0,
+        "flagged": true
+    },
+    {
+        "txn_id": "TXN1758951124320381",
+        "bank": "PNB",
+        "branch": "Rourkela",
+        "account_masked": "***********8686",
+        "amount": 60000.0,
+        "timestamp": "2025-09-27 11:02:04",
+        "status": "fraud",
+        "flagged": true,
+        "remaining_balance": 0,
+        "type": "debit"
+    }
+]

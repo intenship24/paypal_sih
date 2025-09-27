@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Transaction Receipt</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background:#f2f4f7;
+            margin:0;
+            padding:20px;
+            display:flex;
+            justify-content:center;
+        }
+        .receipt {
+            width:360px;
+            background:#fff;
+            border-radius:16px;
+            box-shadow:0 8px 30px rgba(0,0,0,.08);
+            overflow:hidden;
+            animation: slideUp 0.5s ease-out;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .header {
+            background:linear-gradient(90deg,#6c5ce7,#00b894);
+            color:#fff;
+            padding:18px;
+        }
+        .header h2 {
+            margin:0;
+            font-size:18px;
+        }
+        .status { margin-top:10px; font-weight:600; }
+        .badge {
+            padding:6px 12px;
+            border-radius:20px;
+            font-weight:700;
+            font-size:13px;
+            color:#fff;
+            display:inline-block;
+        }
+        .success { background:#2ecc71; }
+        .fraud { background:#e74c3c; }
+        .queued { background:#f39c12; }
+        .content { padding:18px; }
+        .amount {
+            font-size:34px;
+            font-weight:700;
+            margin:8px 0;
+            color:#111;
+            text-align:center;
+        }
+        .row {
+            display:flex;
+            justify-content:space-between;
+            padding:10px 0;
+            border-bottom:1px solid #eee;
+        }
+        .row:last-child{ border-bottom:none; }
+        .small { font-size:12px; color:#666; }
+        .txn-id {
+            font-family:monospace;
+            background:#fafafa;
+            padding:6px 8px;
+            border-radius:6px;
+            display:inline-block;
+            margin-top:4px;
+        }
+        .note {
+            padding:10px 0;
+            font-weight:700;
+            text-align:center;
+        }
+        .note.success { color:#2ecc71; }
+        .note.fraud { color:#e74c3c; }
+        .note.queued { color:#f39c12; }
+        .meta {
+            font-size:12px;
+            text-align:center;
+            margin-top:14px;
+            color:#777;
+        }
+        .actions {
+            padding:16px;
+            display:flex;
+            gap:10px;
+            justify-content:center;
+        }
+        .btn {
+            padding:10px 14px;
+            border-radius:8px;
+            border:none;
+            cursor:pointer;
+            font-weight:600;
+            transition:0.3s;
+        }
+        .btn-print { background:#0984e3; color:#fff; }
+        .btn-home { background:#dfe6e9; color:#2d3436; }
+        .btn:hover { opacity:0.85; }
+    </style>
+</head>
+<body>
+<div class="receipt" role="region" aria-label="Transaction receipt">
+    <div class="header">
+        <h2>Payment Receipt</h2>
+        <div class="status">
+            {% if txn.status == 'success' %}
+                <span class="badge success">SUCCESS</span>
+            {% elif txn.status == 'fraud' %}
+                <span class="badge fraud">FLAGGED</span>
+            {% else %}
+                <span class="badge queued">QUEUED</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="amount">₹ {{ "%.2f"|format(txn.amount) }}</div>
+
+        <div class="row">
+            <div>
+                <div class="small">To</div>
+                <strong>{{ txn.bank }}</strong>
+                <div class="small">{{ txn.branch }}</div>
+            </div>
+            <div style="text-align:right;">
+                <div class="small">Date</div>
+                <div>{{ txn.timestamp }}</div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <div class="small">Account</div>
+                <div>{{ txn.account_masked }}</div>
+            </div>
+            <div style="text-align:right;">
+                <div class="small">Transaction ID</div>
+                <div class="txn-id">{{ txn.txn_id }}</div>
+            </div>
+        </div>
+
+        {% if txn.status == 'fraud' %}
+        <div class="note fraud">⚠️ This transaction was flagged as suspicious. Please contact your bank.</div>
+        {% elif txn.status == 'queued' %}
+        <div class="note queued">⏳ Transaction queued. Will sync once device is online.</div>
+        {% else %}
+        <div class="note success">✅ Payment completed successfully.</div>
+        {% endif %}
+
+        <div class="meta">Powered by Rural Banking Prototype</div>
+
+        <div class="actions">
+            <button class="btn btn-print" onclick="window.print()">🖨 Print / Save</button>
+            <a href="{{ url_for('home') }}"><button class="btn btn-home">🏠 Home</button></a>
+        </div>
+    </div>
+</div>
+
+<!-- Voice output -->
+<script>
+function speak(msg) {
+    if (!msg) return;
+    if ('speechSynthesis' in window) {
+        let u = new SpeechSynthesisUtterance(msg);
+        u.lang = "{{ session.get('lang', 'en-US') }}";
+        u.rate = 1;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+    }
+}
+{% if session.voice_message %}
+    speak("{{ session.pop('voice_message') }}");
+{% endif %}
+</script>
+</body>
+</html>
